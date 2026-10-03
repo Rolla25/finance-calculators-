@@ -165,12 +165,13 @@ footer{margin:0;padding:52px 0 20px;background:#0d1d36;color:#a9b8cc}.footer-gri
         <div class="field"><label for="retirementAge">Retirement age</label><div class="input-wrap"><input id="retirementAge" type="number" value="35" min="19" max="58" step="1"><span class="input-suffix">years</span></div><div class="field-hint">Contributions stop at this age; interest continues through age 58.</div></div>
         <div class="field"><label for="existingEPF">Existing EPF balance</label><div class="input-wrap"><span class="input-prefix">₹</span><input id="existingEPF" type="number" value="0" min="0" step="500"></div><div class="field-hint">Enter 0 if you are starting your first EPF.</div></div>
         <div class="field"><label for="existingEPS">Existing accumulated EPS</label><div class="input-wrap"><span class="input-prefix">₹</span><input id="existingEPS" type="number" value="0" min="0" step="500"></div><div class="field-hint">Enter 0 if there is no earlier EPS amount.</div></div>
-        <div class="field"><label for="monthlySalary">Current salary: Basic + DA</label><div class="input-wrap"><span class="input-prefix">₹</span><input id="monthlySalary" type="number" value="80000" min="1" step="500"></div></div>
+        <div class="field"><label for="monthlySalary">Monthly eligible PF wages</label><div class="input-wrap"><span class="input-prefix">₹</span><input id="monthlySalary" type="number" value="80000" min="1" step="500"></div><div class="field-hint">Enter payroll-confirmed PF wages, including applicable wage-definition add-backs. This is not automatically 50% of CTC.</div></div>
+        <div class="field"><label for="epsMember">EPS membership</label><select id="epsMember"><option value="Yes" selected>Yes, eligible EPS member</option><option value="No">No, excluded from EPS</option></select><div class="field-hint">Use your current payroll membership. Existing membership continues when wages rise. Excluded EPF members with eligible wages up to ₹25,000 may now enter EPS; verify with payroll.</div></div>
         <div class="field"><label for="salaryGrowth">Expected annual salary increase</label><div class="input-wrap"><input id="salaryGrowth" type="number" value="0" min="0" max="50" step="0.01"><span class="input-suffix">%</span></div></div>
-        <div class="field"><label for="minimumSalary">EPF wage ceiling</label><div class="input-wrap"><span class="input-prefix">₹</span><input id="minimumSalary" type="number" value="15000" min="1" step="500"></div></div>
+        <div class="field"><label for="minimumSalary">EPF wage ceiling</label><div class="input-wrap"><span class="input-prefix">₹</span><input id="minimumSalary" type="number" value="25000" min="1" step="500"></div></div>
         <div class="field"><label for="employeeRate">Employee contribution</label><div class="input-wrap"><input id="employeeRate" type="number" value="12" min="0" max="100" step="0.01"><span class="input-suffix">%</span></div></div>
-        <div class="field"><label for="employerEPFRate">Employer EPF contribution</label><div class="input-wrap readonly"><input id="employerEPFRate" type="number" value="3.67" readonly><span class="input-suffix">%</span></div></div>
-        <div class="field"><label for="employerEPSRate">Employer EPS contribution</label><div class="input-wrap readonly"><input id="employerEPSRate" type="number" value="8.33" readonly><span class="input-suffix">%</span></div></div>
+        <div class="field"><label for="employerEPFRate">Employer EPF rate before cap adjustment</label><div class="input-wrap readonly"><input id="employerEPFRate" type="number" value="3.67" readonly><span class="input-suffix">%</span></div></div>
+        <div class="field"><label for="employerEPSRate">Employer EPS rate (if eligible)</label><div class="input-wrap readonly"><input id="employerEPSRate" type="number" value="8.33" readonly><span class="input-suffix">%</span></div></div>
         <div class="field"><label for="interestRate">Interest rate on EPF</label><div class="input-wrap"><input id="interestRate" type="number" value="8.25" min="0" max="30" step="0.01"><span class="input-suffix">%</span></div></div>
         <div class="field"><label for="calculationBasis">Limit EPF wages to the ceiling?</label><select id="calculationBasis"><option value="No" selected>No, full salary</option><option value="Yes">Yes, apply wage ceiling</option></select><div class="field-hint">Uses actual eligible salary up to the selected ceiling; lower salaries are never increased.</div></div>
       </div>
@@ -199,19 +200,20 @@ footer{margin:0;padding:52px 0 20px;background:#0d1d36;color:#a9b8cc}.footer-gri
     <div class="guide-intro"><span class="kicker">UNDERSTAND THE ESTIMATE</span><h2>How this EPF projection works</h2><p>The calculator separates your provident fund savings from the pension contribution, stops contributions at the retirement age you enter and projects EPF interest month by month through age 58.</p></div>
     <div class="guide-grid">
       <article><h3>Employee contribution</h3><p>Your selected rate is applied to the chosen PF wage. The standard rate is 12%; any higher percentage is treated as a voluntary PF contribution.</p></article>
-      <article><h3>Employer split</h3><p>The employer share is modelled at 12%. For a standard EPS member, 8.33% of wages up to ₹15,000 (normally rounded to ₹1,250 a month) is diverted to EPS and the rest goes to EPF.</p></article>
-      <article><h3>Interest timing</h3><p>EPF interest is calculated on monthly running balances. A contribution starts earning from the month after it is credited, and accrued interest is added at the financial year end.</p></article>
+      <article><h3>Employer split</h3><p>The employer share is modelled at 12%. For an eligible EPS member, 8.33% of wages up to ₹25,000 (rounded to ₹2,083 a month at the current ceiling) is diverted to EPS and the rest goes to EPF. If excluded from EPS, the full employer share goes to EPF. Monthly employee and total employer contributions are rounded to whole rupees; employer EPF is the remainder after rounded EPS.</p></article>
+      <article><h3>Interest timing</h3><p>EPF interest is calculated on monthly running balances. A contribution starts earning from the month after it is credited, and accrued interest is rounded to the nearest rupee and added at the financial year end.</p></article>
     </div>
+    <div class="guide-formula"><h3>Rules reviewed: 3 October 2026</h3><p>The default monthly wage ceiling is ₹25,000, effective 17 September 2026, replacing ₹15,000. The standard employee and total employer rates remain 12%. At the new ceiling, this model calculates ₹3,000 employee EPF, ₹2,083 employer EPS and ₹917 employer EPF per month for an eligible EPS member. The 8.25% annual interest input is a projection assumption, not a guaranteed future rate.</p><p style="margin-top:10px">This is a forward estimate using the selected rules throughout. It does not recalculate historical balances or the split September 2026 transition month. Enter your actual existing balances. Editing the ceiling creates a custom scenario for both EPF and EPS.</p><p style="margin-top:10px">Recent withdrawal reforms affect access to savings, not the contribution formula. No withdrawal is deducted here, and the displayed balance is not a claim eligibility quote.</p><p style="margin-top:10px">Sources: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311548" target="_blank" rel="noopener">Government wage-ceiling announcement</a>, <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311968" target="_blank" rel="noopener">EPFO interest and withdrawal update</a>, <a href="https://unifiedportal-emp.epfindia.gov.in/epfo/" target="_blank" rel="noopener">EPFO wage-ceiling FAQs</a> and <a href="https://www.labour.gov.in/static/uploads/2026/03/a4ccf4c6d97c4f1f36a6d83f8c64213d.pdf" target="_blank" rel="noopener">Ministry wage-definition FAQs</a>.</p></div>
     <div class="guide-formula"><h3>Calculation basis</h3><p>For each month, the calculator first accrues interest on the existing EPF balance and then adds that month's employee and employer EPF credits.</p><code>Monthly accrual = Opening EPF balance × Annual rate ÷ 12</code><p style="margin-top:10px">Rules references: <a href="https://www.epfindia.gov.in/site_en/FAQ.php" target="_blank" rel="noopener">EPFO FAQs</a> and the <a href="https://www.epfindia.gov.in/site_docs/PDFs/Downloads_PDFs/EPFScheme.pdf" target="_blank" rel="noopener">Employees' Provident Funds Scheme, 1952</a>.</p></div>
   </section>
 
   <section class="faq-card">
     <h2>Frequently asked questions</h2>
     <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
-      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">What salary should I enter in the EPF calculator?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">Enter the monthly pay on which your EPF is actually calculated, normally Basic salary plus Dearness Allowance and any other components treated as EPF wages. Do not enter gross salary or take home pay unless it happens to equal your PF wage.</div></div></div>
-      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">Should I choose the ₹15,000 ceiling or actual Basic + DA?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">Check your payslip or EPF passbook. Choose the statutory ceiling when contributions are limited to a maximum PF wage of ₹15,000. If your eligible salary is lower, the calculator uses that lower salary, including future annual increases up to the ceiling. Choose actual Basic + DA only when your employer contributes on wages above that ceiling.</div></div></div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">What salary should I enter in the EPF calculator?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">Enter the monthly pay on which your EPF is actually calculated, including Basic, DA, retaining allowance and applicable statutory add-backs. The Labour Code wage definition can require adding back excluded components above the prescribed 50% limit. Use payroll-confirmed PF wages; the calculator cannot infer them from CTC. Do not enter gross salary or take home pay unless it happens to equal your PF wage.</div></div></div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">Should I choose the ₹25,000 ceiling or full eligible PF wages?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">Check your payslip or EPF passbook. Choose the statutory ceiling when contributions are limited to a maximum PF wage of ₹25,000. If your eligible salary is lower, the calculator uses that lower salary, including future annual increases up to the ceiling. Choose full eligible PF wages only when your employer contributes on wages above that ceiling.</div></div></div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">Why is EPS not added to the projected EPF balance?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">EPS is a pension scheme, not an interest bearing account balance equivalent to EPF. Pension and withdrawal benefits depend on the pensionable salary, eligible service and the scheme rules, so simply adding accumulated EPS contributions to EPF would overstate a withdrawable corpus.</div></div></div>
-      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">How is the employer's 12% contribution divided?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">For a standard EPS member, 8.33% of pensionable wages up to ₹15,000 is diverted to EPS. The balance of the employer's 12% share is credited to EPF. When contributions are made on higher actual wages, the EPS diversion remains capped in this standard model.</div></div></div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">How is the employer's 12% contribution divided?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">For an eligible EPS member, 8.33% of pensionable wages up to ₹25,000 is diverted to EPS. The balance of the employer's 12% share is credited to EPF. When contributions are made on higher actual wages, the EPS diversion remains capped in this standard model.</div></div></div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">Does EPF interest compound monthly or annually?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">EPF interest is worked out on monthly running balances and credited for the financial year. Once credited, it forms part of the opening balance for the next year. This calculator follows that timing rather than treating every contribution as if it earned a full year's interest.</div></div></div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">Is 8.25% guaranteed for every future year?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">No. EPF interest is determined for each financial year. The calculator keeps one rate constant only to create a projection. Try lower and higher assumptions to understand how future rate changes could affect the estimate.</div></div></div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFAQ(this)"><span itemprop="name">How does VPF affect the calculation?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div class="faq-a-inner" itemprop="text">If you enter an employee contribution above 12%, the excess is treated as voluntary provident fund contribution. It increases the employee amount credited to EPF, but it does not increase the employer's statutory 12% share.</div></div></div>
@@ -245,6 +247,7 @@ function getInputs(){
     currentAge:inputNumber('currentAge'),retirementAge:inputNumber('retirementAge'),existingEPF:inputNumber('existingEPF'),existingEPS:inputNumber('existingEPS'),monthlySalary:inputNumber('monthlySalary'),
     salaryGrowth:inputNumber('salaryGrowth'),minimumSalary:inputNumber('minimumSalary'),employeeRate:inputNumber('employeeRate'),
     employerEPFRate:inputNumber('employerEPFRate'),employerEPSRate:inputNumber('employerEPSRate'),interestRate:inputNumber('interestRate'),
+    epsMember:document.getElementById('epsMember').value,
     calculationBasis:document.getElementById('calculationBasis').value
   };
 }
@@ -254,7 +257,7 @@ function validate(values){
   if(!Number.isInteger(values.retirementAge)||values.retirementAge<=values.currentAge||values.retirementAge>58)return 'Retirement age must be a whole year greater than your present age and no more than 58.';
   if(!Number.isFinite(values.existingEPF)||values.existingEPF<0)return 'Existing EPF balance cannot be negative.';
   if(!Number.isFinite(values.existingEPS)||values.existingEPS<0)return 'Existing accumulated EPS cannot be negative.';
-  if(!Number.isFinite(values.monthlySalary)||values.monthlySalary<=0)return 'Monthly Basic + DA must be greater than zero.';
+  if(!Number.isFinite(values.monthlySalary)||values.monthlySalary<=0)return 'Monthly eligible PF wages must be greater than zero.';
   if(!Number.isFinite(values.minimumSalary)||values.minimumSalary<=0)return 'EPF wage ceiling must be greater than zero.';
   if(!Number.isFinite(values.salaryGrowth)||values.salaryGrowth<0||values.salaryGrowth>50)return 'Enter an annual salary increase between 0% and 50%.';
   if(!Number.isFinite(values.employeeRate)||values.employeeRate<0||values.employeeRate>100)return 'Enter an employee contribution between 0% and 100%.';
@@ -266,7 +269,8 @@ function computeProjection(values){
   const activeYears=values.retirementAge-values.currentAge;
   const totalMonths=(58-values.currentAge)*12;
   const monthlyRate=values.interestRate/1200;
-  const epsCap=values.minimumSalary*values.employerEPSRate/100;
+  // Current-rule forward projection; custom ceiling also changes EPS cap.
+  const employerRate=12;
   let balance=values.existingEPF,cumulativeEPS=values.existingEPS,pendingInterest=0,totalInterest=0,totalEmployee=0,totalEmployerEPF=0,totalEPS=0,retirementBalance=0;
   const rows=[];
   const monthNames=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
@@ -281,11 +285,11 @@ function computeProjection(values){
     const salary=isActive?(values.calculationBasis==='Yes'
       ?Math.min(actualSalary,values.minimumSalary)
       :actualSalary):0;
-    const eps=isActive?(salary<=values.minimumSalary?salary*values.employerEPSRate/100:epsCap):0;
-    const employerEPF=isActive?(salary<=values.minimumSalary
-      ?salary*values.employerEPFRate/100
-      :salary*values.employerEPFRate/100+(salary*values.employerEPSRate/100-epsCap)):0;
-    const employee=isActive?salary*values.employeeRate/100:0;
+    const employerTotal=isActive?Math.round(salary*employerRate/100):0;
+    const eps=isActive&&values.epsMember!=='No'&&age<58
+      ?Math.min(employerTotal,Math.round(Math.min(salary,values.minimumSalary)*8.33/100)):0;
+    const employerEPF=employerTotal-eps;
+    const employee=isActive?Math.round(salary*values.employeeRate/100):0;
     const interestBearingContribution=employee+employerEPF;
 
     const openingBalance=balance;
@@ -298,7 +302,7 @@ function computeProjection(values){
 
     let creditedInterest=0;
     if(isMarch){
-      creditedInterest=pendingInterest;
+      creditedInterest=Math.round(pendingInterest);
       balance+=creditedInterest;
       totalInterest+=creditedInterest;
       pendingInterest=0;
@@ -362,14 +366,15 @@ function calculate(){
   const basisDescription=values.calculationBasis==='Yes'
     ?`Wage ceiling selected: contributions use actual eligible salary, including annual increases, capped at ${money(values.minimumSalary)} a month.`
     :`Full salary basis selected: employee contribution grows with salary, while employer EPS is capped using ${money(values.minimumSalary)} and the excess employer share flows to EPF.`;
-  document.getElementById('basisNote').textContent=`${basisDescription} Opening balances included: EPF ${money(values.existingEPF)} and EPS ${money(values.existingEPS)}.`;
+  document.getElementById('basisNote').textContent=`${basisDescription} EPS membership: ${values.epsMember==='No'?'excluded; entire employer share goes to EPF':'eligible; capped EPS diversion applies'}. Projection is before tax and assumes no withdrawals. Opening balances included: EPF ${money(values.existingEPF)} and EPS ${money(values.existingEPS)}.`;
   return result;
 }
 
 function resetCalculator(){
-  const defaults={currentAge:22,retirementAge:35,existingEPF:0,existingEPS:0,monthlySalary:80000,salaryGrowth:0,minimumSalary:15000,employeeRate:12,employerEPFRate:3.67,employerEPSRate:8.33,interestRate:8.25};
+  const defaults={currentAge:22,retirementAge:35,existingEPF:0,existingEPS:0,monthlySalary:80000,salaryGrowth:0,minimumSalary:25000,employeeRate:12,employerEPFRate:3.67,employerEPSRate:8.33,interestRate:8.25};
   Object.entries(defaults).forEach(([id,value])=>document.getElementById(id).value=value);
   document.getElementById('calculationBasis').value='No';
+  document.getElementById('epsMember').value='Yes';
   calculate();
 }
 
