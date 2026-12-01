@@ -1,1 +1,744 @@
+<!doctype html><html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102649"><title>Business Investment Viability Calculator | Corpusly</title><style>
+  :root{
+    --ink:#111827;
+    --ink-soft:#374151;
+    --ink-faint:#6B7280;
+    --paper:#F3F4F6;
+    --paper-dark:#E5E7EB;
+    --paper-darker:#D1D5DB;
+    --line:#E5E7EB;
+    --brass:#1E63FF;
+    --brass-light:#60A5FA;
+    --brass-pale:#EFF6FF;
+    --maroon:#DC2626;
+    --forest:#059669;
+    --white-ish:#FFFFFF;
+    --shadow:0 1px 6px rgba(0,0,0,0.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height:1.5;
+    padding-bottom:0;
+  }
+  ::selection{ background: var(--brass-pale); }
+  a{ color: var(--brass); }
 
+  h1,h2,h3,h4{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    margin:0 0 8px 0;
+    color: var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== HEADER ===== */
+  header.hero{
+    border:0;
+    padding:32px 28px;
+    margin-bottom:24px;
+    background:linear-gradient(135deg,#0B4DCC,#1E63FF,#1BA7E1);
+    color:#fff;
+    text-align:center;
+  }
+  .hero-grid{
+    display:block;
+    max-width:900px;
+  }
+  .eyebrow{
+    display:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.8);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  header.hero h1{
+    color:#fff;
+    font-size:22px;
+    line-height:1.2;
+    margin-bottom:8px;
+    letter-spacing:0;
+  }
+  header.hero p.sub{
+    max-width:700px;
+    margin:0 auto;
+    color:rgba(255,255,255,.9);
+    font-size:13px;
+    line-height:1.6;
+  }
+  .wheel-box{ display:none; }
+  #wheelSvg{ width: 100%; max-width: 300px; height:auto; }
+
+  /* ===== SECTION SHELLS ===== */
+  section{ padding: 36px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom: 20px; flex-wrap:wrap;}
+  .section-head h2{ font-size:24px; }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color: var(--brass);
+    border:1px solid var(--brass);
+    border-radius:2px;
+    padding:2px 7px;
+    margin-right:10px;
+  }
+
+  /* ===== CARD ===== */
+  .card{
+    background: var(--white-ish);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ===== INPUT GRID ===== */
+  .input-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:1px;
+    background: var(--line);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .field{
+    background: var(--white-ish);
+    padding: 14px 16px;
+  }
+  .field label{
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color: var(--ink-faint);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .field input, .field select{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:17px;
+    color: var(--ink);
+    padding:2px 0;
+    border-bottom: 1.5px solid transparent;
+    outline:none;
+  }
+  .field input:focus, .field select:focus{
+    border-bottom-color: var(--brass);
+  }
+  .field .hint{ font-size:11px; color:var(--ink-faint); margin-top:4px; }
+  .field.error input{ color: var(--maroon); }
+  .field .err-msg{ font-size:11px; color: var(--maroon); margin-top:4px; display:none; }
+  .field.error .err-msg{ display:block; }
+
+  .btn-row{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  button{
+    font-family:'Inter', sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    border:1.5px solid var(--brass);
+    background:var(--brass);
+    color:#fff;
+    transition: transform .08s ease, opacity .15s ease;
+  }
+  button.secondary{
+    background:#fff;
+    border-color:#D1D5DB;
+    color:#6B7280;
+  }
+  button.brass{
+    background: var(--brass);
+    border-color: var(--brass);
+  }
+  button:hover{ opacity:0.85; }
+  button:active{ transform: scale(0.98); }
+
+  /* ===== TABLE ===== */
+  .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:3px; }
+  table{ width:100%; border-collapse:collapse; font-family:'IBM Plex Mono', monospace; font-size:13px; min-width:920px; }
+  thead th{
+    text-align:right;
+    font-family:'Inter', sans-serif;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color: var(--ink-faint);
+    background: var(--paper-dark);
+    padding:10px 10px;
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0;
+  }
+  thead th:first-child, thead th:nth-child(2){ text-align:left; }
+  tbody td{
+    padding:7px 10px;
+    text-align:right;
+    border-bottom:1px solid var(--paper-dark);
+    white-space:nowrap;
+  }
+  tbody td:first-child, tbody td:nth-child(2){ text-align:left; }
+  tbody tr:hover{ background: var(--paper-dark); }
+  tr.payout-row{ background: var(--brass-pale) !important; }
+  tr.payout-row td{ font-weight:700; color:var(--ink); }
+  .row-tag{
+    display:inline-block; font-size:10px; font-family:'Inter',sans-serif; font-weight:700;
+    padding:1px 6px; border-radius:8px; margin-left:6px; vertical-align:middle;
+  }
+  .row-tag.payout{ background:var(--brass); color:white; }
+  td input[type="number"], td input[type="date"]{
+    width:100%; min-width:76px; border:none; background:transparent;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; text-align:right; color:var(--ink);
+    border-bottom:1px dashed var(--line); outline:none; padding:2px 0;
+  }
+  td input:focus{ border-bottom-color: var(--brass); }
+  .cf-neg{ color: var(--maroon); }
+  .cf-pos{ color: var(--forest); }
+
+  /* ===== RESULTS ===== */
+  .results-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:1px;
+    background: var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .stat{ background: var(--white-ish); padding:16px 18px; }
+  .stat .stat-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-faint); font-weight:700; margin-bottom:6px; }
+  .stat .stat-value{ font-family:'Fraunces', serif; font-size:23px; font-weight:600; }
+  .stat.big{ grid-column: span 2; }
+  .stat.hi{ background: var(--ink); color: var(--white-ish); }
+  .stat.hi .stat-label{ color: var(--brass-light); }
+  .pos{ color: var(--forest); }
+  .neg{ color: var(--maroon); }
+  .stat.hi .pos{ color:#8fd6a4; }
+  .stat.hi .neg{ color:#e39a9a; }
+
+  /* ===== STEPS ===== */
+  .steps{
+    background: var(--white-ish); border:1px solid var(--line); border-radius:3px;
+    padding:18px 22px; font-family:'IBM Plex Mono', monospace; font-size:13.5px; line-height:2;
+  }
+  .steps .step-line{ display:flex; justify-content:space-between; gap:16px; border-bottom:1px dotted var(--paper-darker); padding:4px 0; }
+  .steps .step-line:last-child{ border-bottom:none; font-weight:600; }
+  .steps .k{ color: var(--ink-soft); }
+  .steps .v{ color: var(--ink); }
+
+  /* ===== COMPARISON ===== */
+  .compare-toggle-row{ display:flex; align-items:center; gap:14px; }
+  .callout-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin: 20px 0; }
+  .callout{ background: var(--white-ish); border:1px solid var(--line); border-left:4px solid var(--brass); border-radius:3px; padding:14px 16px; }
+  .callout.forest{ border-left-color: var(--forest); }
+  .callout.maroon{ border-left-color: var(--maroon); }
+  .callout .callout-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); font-weight:700; margin-bottom:6px;}
+  .callout .callout-main{ font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .callout .callout-sub{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+  #compareRows tr{ cursor:pointer; }
+  #compareRows tr:hover{ background: var(--brass-pale); }
+  .chart-wrap{ background: var(--white-ish); border:1px solid var(--line); border-radius:3px; padding:18px; margin-bottom:20px; }
+  .rank-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:20px; height:20px; border-radius:50%; background:var(--paper-dark);
+    font-size:10.5px; font-weight:700; margin-right:6px; font-family:'Inter',sans-serif;
+  }
+  .rank-badge.top{ background: var(--brass); color:white; }
+
+  /* ===== FREQUENTLY ASKED QUESTIONS ===== */
+  .faq-head{ margin-bottom:22px; }
+  .faq-head h2{
+    margin:0 0 6px;
+    color:#0B4DCC;
+    font-size:26px;
+    letter-spacing:-0.4px;
+  }
+  .faq-head p{ margin:0; color:#6B7280; font-size:14px; }
+  .faq-list{ background:transparent; }
+  .faq-list details{
+    margin-bottom:10px;
+    border:1px solid #E5E7EB;
+    border-radius:14px;
+    background:#fff;
+    overflow:hidden;
+    box-shadow:0 4px 14px rgba(17,24,39,.03);
+  }
+  .faq-list summary{
+    position:relative;
+    padding:19px 55px 19px 21px;
+    color:#111827;
+    cursor:pointer;
+    list-style:none;
+    font-size:14px;
+    font-weight:700;
+  }
+  .faq-list summary::-webkit-details-marker{ display:none; }
+  .faq-list summary::after{
+    content:"⌄";
+    position:absolute;
+    top:15px;
+    right:18px;
+    width:24px;
+    height:24px;
+    display:grid;
+    place-items:center;
+    color:#0B4DCC;
+    font-size:18px;
+    font-weight:700;
+    transition:transform .2s;
+  }
+  .faq-list details[open] summary{
+    color:#0B4DCC;
+    background:#F0F7FF;
+  }
+  .faq-list details[open] summary::after{ transform:rotate(180deg); }
+  .faq-list details p{
+    margin:0;
+    padding:0 55px 20px 21px;
+    color:#374151;
+    font-size:13px;
+    line-height:1.7;
+  }
+
+  /* ===== CORPUSLY FOOTER ===== */
+  .corpusly-footer{
+    width:100%;
+    margin-top:24px;
+    padding:48px 0 0;
+    background:#111827;
+    color:#E5E7EB;
+    text-align:left;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.6;
+  }
+  .corpusly-footer *{ box-sizing:border-box; }
+  .corpusly-footer .footer-container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+  .corpusly-footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:64px;
+    padding-bottom:32px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .corpusly-footer-logo{
+    display:inline-flex;
+    align-items:flex-start;
+    margin:0 0 12px;
+    color:#fff;
+    font-size:1.4rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+  .corpusly-footer-logo .accent{ color:#DBEAFE; }
+  .corpusly-footer-logo .dot{
+    width:6px;
+    height:6px;
+    margin:4px 0 0 4px;
+    border-radius:50%;
+    background:#10B981;
+  }
+  .corpusly-footer-col p{
+    max-width:320px;
+    margin:0;
+    color:#9CA3AF;
+    font-size:.9rem;
+  }
+  .corpusly-footer-col h4{
+    margin:0 0 14px;
+    color:#DBEAFE;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:.8rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+  }
+  .corpusly-footer-col ul{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .corpusly-footer a{
+    color:#9CA3AF;
+    font-size:.9rem;
+    text-decoration:none;
+    transition:color .2s;
+  }
+  .corpusly-footer a:hover{ color:#fff; }
+  .corpusly-footer-bottom{
+    padding:18px 0;
+    color:#9CA3AF;
+    text-align:center;
+    font-size:.85rem;
+  }
+  .corpusly-footer-bottom p{ margin:0; }
+
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .input-grid{ grid-template-columns: repeat(2,1fr); }
+    .results-grid{ grid-template-columns: repeat(2,1fr); }
+    .stat.big{ grid-column: span 2; }
+    .callout-row{ grid-template-columns:1fr; }
+    .faq-list summary{ padding-left:17px; }
+    .faq-list details p{ padding-left:17px; padding-right:25px; }
+    .corpusly-footer-grid{ grid-template-columns:1fr; gap:28px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+
+  /* Shared Improved Corpusly calculator design */
+  :root{
+    --navy:#102649;
+    --blue:#175dcc;
+    --mint:#13b886;
+    --ink:#14233b;
+    --ink-soft:#425169;
+    --ink-faint:#68758a;
+    --paper:#f3f7fb;
+    --paper-dark:#edf2f8;
+    --paper-darker:#dce3ed;
+    --line:#dce3ed;
+    --brass:#175dcc;
+    --brass-light:#a9c8f1;
+    --brass-pale:#edf4ff;
+    --maroon:#b42318;
+    --forest:#087c5a;
+    --white-ish:#fff;
+    --shadow:0 8px 30px rgba(20,50,88,.06);
+    --safe-gutter:24px;
+  }
+  *{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{overflow-x:hidden;background:#fff;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+  body.menu-open{overflow:hidden}
+  a{text-decoration:none;color:inherit}
+  h1,h2,h3,h4{font-family:Arial,Helvetica,sans-serif;color:var(--navy);letter-spacing:0}
+  .mono,table,.steps,.field input,.field select,td input[type="number"],td input[type="date"]{font-family:Arial,Helvetica,sans-serif}
+  .wrap{width:100%;max-width:1064px;margin:auto;padding-left:var(--safe-gutter);padding-right:var(--safe-gutter)}
+
+  .corpusly-header{width:100%;max-width:1120px;height:70px;display:flex;align-items:center;justify-content:space-between;padding-left:24px;padding-right:24px;background:#fff}
+  .brand{display:inline-flex;align-items:flex-start;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:1.68rem;font-weight:800;letter-spacing:-.02em}.brand b{color:var(--blue)}.brand i{width:7.2px;height:7.2px;flex-shrink:0;border-radius:50%;background:var(--mint);margin:4.8px 0 0 4.8px}
+  .menu-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+  .menu-button:focus-visible,.menu-close:focus-visible,.menu-panel a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #175dcc38;outline-offset:2px}
+  .menu-icon{display:flex;width:26px;flex-direction:column;gap:5px}.menu-icon span{display:block;width:100%;height:2px;border-radius:2px;background:var(--navy)}
+  .menu-overlay{position:fixed;inset:0;z-index:50;background:#07162ca3;opacity:0;pointer-events:none;transition:opacity .25s ease}.menu-overlay.open{opacity:1;pointer-events:auto}
+  .menu-panel{position:fixed;z-index:51;top:0;right:0;width:min(410px,100%);height:100dvh;padding:25px 26px 34px;overflow-y:auto;background:#fff;box-shadow:-20px 0 55px #07162c33;transform:translateX(105%);transition:transform .28s ease}.menu-panel.open{transform:translateX(0)}
+  .menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}.menu-close{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif;font-size:25px;line-height:1}
+  .menu-home{display:block;margin:18px 0;padding:13px 14px;border-radius:10px;background:var(--paper);color:var(--navy);font-size:14px;font-weight:700}.menu-group{padding:5px 0 18px}.menu-group h3{margin:0 0 10px;color:#778399;font-size:10px;letter-spacing:.13em;text-transform:uppercase}.menu-links{display:grid;grid-template-columns:1fr 1fr;gap:7px}.menu-links a{padding:10px 11px;border:1px solid transparent;border-radius:9px;color:#425169;font-size:13px}.menu-links a:hover{border-color:var(--line);background:var(--paper);color:var(--navy)}.menu-links a[aria-current="page"]{border-color:#cbdaf0;background:#edf4ff;color:var(--blue);font-weight:700}.menu-start{display:block;padding:13px 16px;border-radius:10px;background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:700}
+
+  header.hero{position:relative;overflow:hidden;margin:0;padding:74px 20px 78px;border:0;text-align:center;color:#fff;background:linear-gradient(120deg,#0d2344,#123767 58%,#155aac)}
+  header.hero:before,header.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff17;border-radius:50%}header.hero:before{left:-320px;bottom:-390px}header.hero:after{right:-330px;top:-390px}
+  .hero-grid{position:relative;max-width:900px}.eyebrow{display:block;margin-bottom:10px;color:#a9c8f1;font:800 11px Arial,Helvetica,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+  header.hero h1{position:relative;margin:0 auto 16px;color:#fff;font:500 50px/1.08 Georgia,serif;letter-spacing:-2px}
+  header.hero p.sub{position:relative;max-width:690px;margin:auto;color:#d4e1f2;font-size:17px;line-height:1.5}
+  .trust{position:relative;display:flex;justify-content:center;gap:24px;margin-top:25px;color:#c7d6e9;font-size:12px}
+
+  #calculator{padding-top:70px;padding-bottom:70px}
+  section{padding:0;margin:0 0 18px;border:0}
+  #inputs-section,#table-section,#steps-section,#results-section,#compare-section{padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+  #explain-section{padding-top:58px;margin-top:0}
+  .section-head{align-items:end;margin-bottom:24px}.section-head h2{color:var(--navy);font:500 28px/1.15 Georgia,serif;letter-spacing:-.7px}.section-num{display:inline-grid;place-items:center;width:31px;height:31px;margin-right:12px;padding:0;border:0;border-radius:8px;background:var(--navy);color:#fff;font:800 10px Arial,Helvetica,sans-serif;vertical-align:5px}
+  .section-copy{margin-top:7px;color:var(--ink-faint);font-size:12px;line-height:1.6}
+
+  .input-grid{grid-template-columns:repeat(2,1fr);gap:20px;overflow:visible;border:0;background:transparent}
+  .field{padding:0;background:#fff}.field.big{grid-column:span 2!important;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+  .field label{margin-bottom:7px;color:#34445c;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none}
+  .field input,.field select{width:100%;height:46px;padding:0 12px;border:1px solid #ccd6e3;border-radius:10px;background:#fff;color:var(--navy);font-size:15px;font-weight:700;outline:none}
+  .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175dcc18}
+  .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  .field .hint{font-size:10px;color:#8a96a8}.field .err-msg{font-size:11px;color:var(--maroon)}.field.error input{color:var(--maroon);border-color:var(--maroon)}
+  #poolDisplay{color:var(--navy);font-weight:800}
+  .actions{display:grid;grid-template-columns:1fr minmax(240px,360px) 1fr;align-items:center;gap:10px;margin-top:23px}
+  button{min-height:44px;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:700}
+  .actions .btn-primary{grid-column:2;grid-row:1;width:100%;border:1px solid var(--navy);background:var(--navy);color:#fff}.actions .btn-primary:hover{background:#163661;opacity:1}
+  .actions .btn-secondary{grid-column:1;grid-row:1;justify-self:end;border:1px solid var(--line);background:var(--paper);color:var(--ink-faint)}.actions .btn-secondary:hover{border-color:#b8cbe7;color:var(--blue);opacity:1}
+  .actions .btn-sample{grid-column:3;grid-row:1;justify-self:start;border:1px solid var(--line);background:#fff;color:var(--blue)}.actions .btn-sample:hover{background:var(--paper);opacity:1}
+
+  .table-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}table{font-size:12px;min-width:920px}thead th{padding:11px 10px;background:var(--paper);color:#65738a}tbody td{padding:9px 10px;border-bottom:1px solid #edf1f6}tbody tr:hover{background:var(--paper)}td input[type="number"],td input[type="date"]{border-bottom:1px solid var(--line);font-size:12px}
+  .row-tag{border-radius:7px}.row-tag.payout{background:var(--blue)}
+  .steps{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:12px;line-height:1.7}.steps .step-line{padding:8px 0;border-bottom:1px solid var(--line)}
+
+  #results-section{overflow:hidden;background:linear-gradient(145deg,#10284c,#153b70);color:#fff}#results-section .section-head h2{color:#fff}#results-section .section-num{background:var(--mint)}
+  .results-grid{gap:1px;margin:0;border:1px solid #ffffff20;border-radius:12px;background:#ffffff20}.stat{padding:17px;background:#ffffff0b}.stat .stat-label{color:#aec2da}.stat .stat-value{color:#fff;font:500 22px/1.2 Georgia,serif}.stat.hi{background:#38d1a21c}.stat.hi .stat-label{color:#94b9e8}.stat.hi .pos,.stat .pos{color:#78dfbd}.stat.hi .neg,.stat .neg{color:#ffb4aa}
+  .compare-toggle-row button,.brass{border-color:var(--navy);background:var(--navy)}.callout{border-radius:12px}.chart-wrap{border-radius:12px}
+
+  .faq-head{margin-bottom:26px}.faq-head h2{margin:0 0 8px;color:var(--navy);font:500 34px/1.15 Georgia,serif;letter-spacing:-1px}.faq-head p{color:var(--ink-faint)}
+  .faq-list{padding:0 20px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff}.faq-list details{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}.faq-list details:last-child{border:0}.faq-list summary{min-height:64px;padding:19px 42px 19px 0;color:var(--navy);font-size:14px;line-height:1.45}.faq-list summary::after{content:"+";top:19px;right:0;width:25px;height:25px;border-radius:50%;background:#eef3f8;color:var(--blue);font-size:17px;font-weight:400}.faq-list details[open] summary{color:var(--navy);background:#fff}.faq-list details[open] summary::after{content:"−";transform:none}.faq-list details p{padding:0 38px 18px 0;color:var(--ink-faint);font-size:13px;line-height:1.7}
+  .disclaimer{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:16px 20px;border:1px solid #e3d7b6;border-radius:12px;background:#fffaf0}.disclaimer span{font-weight:800}.disclaimer p{color:#745f33;font-size:11px;line-height:1.65}
+
+  .corpusly-footer{margin:0;padding:52px 0 20px;background:#0d1d36;color:#a9b8cc;font-family:Arial,Helvetica,sans-serif}.corpusly-footer .footer-container{width:100%;max-width:1064px;margin:auto;padding-left:var(--safe-gutter);padding-right:var(--safe-gutter)}.corpusly-footer-grid{grid-template-columns:2fr 1fr 1fr;gap:55px;padding-bottom:40px}.corpusly-footer-logo{color:#fff;font-size:25px;letter-spacing:-1px}.corpusly-footer-logo .accent{color:var(--blue)}.corpusly-footer-logo .dot{width:7px;height:7px;margin:3px 0 0 4px;background:var(--mint)}.corpusly-footer-col p{color:#a9b8cc;font-size:13px;line-height:1.7}.corpusly-footer-col h4{color:#d9e6f6;font-size:10px}.corpusly-footer a{color:#a9b8cc;font-size:12px}.corpusly-footer-bottom{padding-top:18px;padding-bottom:0;border-top:1px solid #ffffff1a;color:#a9b8cc;font-size:10px}
+
+  @media(max-width:800px){.input-grid,.results-grid{grid-template-columns:1fr 1fr}.corpusly-footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:32px}}
+  @media(max-width:560px){:root{--safe-gutter:22px}.corpusly-header{position:sticky;top:0;z-index:9;height:70px;background:#fff}.menu-button{width:40px;height:40px}.menu-panel{padding:20px max(var(--safe-gutter),env(safe-area-inset-right)) 30px max(var(--safe-gutter),env(safe-area-inset-left))}.menu-links{grid-template-columns:1fr}header.hero{padding:55px max(var(--safe-gutter),env(safe-area-inset-right))}header.hero h1{font-size:35px;letter-spacing:-1.2px}header.hero p.sub{font-size:15px}.trust{flex-direction:column;align-items:center;gap:7px;margin-top:23px}#calculator{padding-top:50px;padding-bottom:50px}.section-head h2,.faq-head h2{font-size:29px}.input-grid{grid-template-columns:1fr}.field.big{grid-column:auto!important}.actions{display:flex;flex-direction:column;align-items:stretch}.actions .btn-primary{order:1;width:100%}.actions .btn-secondary{order:2;width:100%}.actions .btn-sample{order:3;width:100%}#inputs-section,#table-section,#steps-section,#results-section,#compare-section{padding:21px 18px}.results-grid{grid-template-columns:1fr}.stat.big{grid-column:auto}.faq-list{padding:0 16px}.faq-list details p{padding-right:22px}.corpusly-footer-grid{grid-template-columns:1fr}.corpusly-footer a{min-height:32px}.corpusly-footer-bottom{display:block}}
+  @media(max-width:520px){.corpusly-header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}}
+
+[hidden]{display:none!important}.field .hint{font-size:12px;color:#68758a;margin-top:6px}.group-title{font:700 13px Arial;color:#175dcc;margin:26px 0 15px;letter-spacing:.04em}.group-title:first-of-type{margin-top:0}.stat .stat-value{overflow-wrap:anywhere}.stat small{display:block;font:12px Arial;color:#c7d6e9;margin-top:8px}.assessment{padding:18px;border:1px solid #cbdaf0;background:#edf4ff;border-radius:12px;margin:20px 0;color:#102649}.assessment p{font-size:13px;margin-top:6px}.assessment.loss{background:#fff1ef;border-color:#ffc4b8}.assessment.good{background:#ecfaf4;border-color:#a2dec9}.note{font-size:12px;color:#68758a;line-height:1.7;margin-top:14px}.summary-table{min-width:560px}.summary-table th:first-child,.summary-table td:first-child{text-align:left}.summary-table th:not(:first-child),.summary-table td:not(:first-child){text-align:right}.summary-table .total{background:#edf4ff;font-weight:bold}.wc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.wc-box{padding:16px;border:1px solid #dce3ed;border-radius:12px;background:#f3f7fb}.wc-box span{display:block;font-size:12px;color:#68758a}.wc-box strong{display:block;font-size:18px;margin-top:6px;overflow-wrap:anywhere}.status{font-size:12px;color:#68758a;margin:12px 0}.input-grid>*{min-width:0}button{cursor:pointer}.error-text{font-size:12px;color:#b42318;margin-top:4px}.method{font-size:13px;color:#425169;line-height:1.8}.method p{margin:10px 0}.section-head{display:block}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff20;border:1px solid #ffffff20;border-radius:12px;overflow:hidden}#results-section .section-copy{color:#c7d6e9}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:99;background:#fff;padding:10px}@media(max-width:560px){.wc-grid,.result-grid{grid-template-columns:1fr}.wrap{padding-left:16px;padding-right:16px}header.hero h1{font-size:34px}.section-head h2{font-size:26px}}@media print{.corpusly-header,.menu-panel,.menu-overlay,.corpusly-footer,.actions{display:none}#calculator{padding-top:20px}section{break-inside:avoid}}
+
+#calculator{padding-top:36px}.workgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.workgrid>*{min-width:0}.panel{padding:24px;border:1px solid var(--line);border-radius:16px;margin-bottom:20px;background:white}.panel h2,.decision h2{font:500 28px/1.2 Georgia,serif;letter-spacing:-.6px}.panel h3{font-size:16px;margin:14px 0 8px}.panel p,.decision p{font-size:13px;line-height:1.6}.inputs details{border-bottom:1px solid var(--line);padding:15px 0}.inputs summary{cursor:pointer;font-weight:bold;color:var(--navy)}.inputs .input-grid{margin-top:16px;gap:14px}.field{min-width:0}.field input,.field select{min-width:0}.decision{background:linear-gradient(125deg,#102649,#164278);color:white;border-radius:16px;padding:24px}.decision h2{color:white}.decision p{color:#d7e7fa}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff2a;margin:18px 0}.metric{background:#173960;padding:14px;min-width:0}.metric small{display:block;color:#d6e5f6}.metric strong{display:block;font:500 24px Georgia,serif;overflow-wrap:anywhere;margin-top:6px}.signal{border-left:3px solid #54cba4;padding-left:12px;margin-top:12px}.summary-table{min-width:480px}.summary-table td{font-variant-numeric:tabular-nums}.field input[aria-invalid=true]{border-color:#b42318}.error-text{color:#a6271c}.panel .note{margin:10px 0}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.tools a{align-content:center;color:#175dcc;font-size:13px;font-weight:bold}.results-stack{position:sticky;top:18px}.compact-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0}.inputs .hint{font-size:11px}.panel dl{margin:12px 0}.panel dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.panel dd{font-weight:bold;text-align:right}.decision-wrap{scroll-margin-top:76px}#calculator section{scroll-margin-top:76px}.example{color:var(--blue);font-size:12px;font-weight:bold;margin-bottom:6px}@media(max-width:810px){.workgrid{grid-template-columns:1fr}.results-stack{position:static}.compact-fields{grid-template-columns:1fr}.panel,.decision{padding:18px}.summary-table{min-width:440px}}@media(max-width:360px){.metrics{grid-template-columns:1fr}}</style></head><body><a class="skip" href="#calculator">Skip to calculator</a><header class="corpusly-header wrap">
+  <a class="brand" href="https://corpusly.in/" aria-label="Visit the Corpusly home page">Corpus<b>ly</b><i></i></a>
+  <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true" inert><span></span><span></span><span></span></span></button>
+</header>
+<div class="menu-overlay" id="menu-overlay"></div>
+<aside class="menu-panel" id="site-menu" aria-label="Website menu" aria-hidden="true" inert>
+  <div class="menu-head"><a class="brand" href="https://corpusly.in/">Corpus<b>ly</b><i></i></a><button class="menu-close" id="menu-close" type="button" aria-label="Close menu">×</button></div>
+  <a class="menu-home" href="https://corpusly.in/">Home</a>
+  <div class="menu-group"><h3>Calculators</h3><div class="menu-links">
+    <a href="https://www.corpusly.in/sip.html">SIP Calculator</a><a href="https://www.corpusly.in/swp.html">SWP Calculator</a><a href="https://www.corpusly.in/cagr.html">CAGR Calculator</a><a href="https://www.corpusly.in/xirr.html">XIRR Calculator</a><a href="https://www.corpusly.in/epf.html">EPF Calculator</a><a href="https://www.corpusly.in/ppf.html">PPF Calculator</a><a href="https://www.corpusly.in/retirementplanner.html">Retirement Planner</a><a href="https://www.corpusly.in/termcoverage.html">Term Coverage</a><a href="https://www.corpusly.in/premiumcomparer.html">Premium Comparer</a><a href="https://www.corpusly.in/loanemi.html">Advanced EMI Calculator</a><a href="https://www.corpusly.in/taxcalculator.html">Income Tax Calculator</a>
+  </div></div>
+  <div class="menu-group"><h3>Resources</h3><div class="menu-links"><a href="https://www.corpusly.in/about.html">About Us</a><a href="https://www.corpusly.in/methodology.html">Methodology</a><a href="https://www.corpusly.in/contact.html">Contact Us</a><a href="https://www.corpusly.in/privacy.html">Privacy Policy</a><a href="https://www.corpusly.in/terms.html">Terms &amp; Conditions</a><a href="https://www.corpusly.in/disclaimer.html">Disclaimer</a></div></div>
+  <a class="menu-start" href="#calculator">Start planning</a>
+</aside>
+
+
+<header class="hero"><div class="wrap hero-grid"><div class="eyebrow">BUSINESS PLANNING</div><h1>Is your next business<br>investment worth it?</h1><p class="sub">Estimate the cash a business needs, the return on your investment and how far prices can fall before profit disappears.</p><div class="trust"><span>✓ No sign up</span><span>✓ Runs in your browser</span><span>✓ Transparent calculations</span></div></div></header>
+<datalist id="units"><option value="Carton"><option value="Piece"><option value="Pack"><option value="Case"><option value="Kg"><option value="Litre"><option value="Metre"><option value="Order"><option value="Service"></datalist><main class="wrap" id="calculator"><form id="form" novalidate><div class="workgrid"><section class="panel inputs"><div class="example" id="example">Worked example</div><h2>Business assumptions</h2><p class="note">Use average monthly sales and prices excluding recoverable GST. Results update as you edit.</p><details open><summary>Sales and costs</summary><div class="input-grid"><div class="field"><label for="salesMode">How will you enter sales?</label><select id="salesMode"><option value="units">Unit price × quantity</option><option selected value="direct">Expected monthly sales (₹)</option></select></div><div class="field"><label for="monthly">Expected monthly sales (₹)</label><input id="monthly" type="number" value="3000000" min="0" step="any"><div class="error-text" id="monthlye"></div></div><div class="field"><label for="costBasis">How will you enter purchase costs?</label><select id="costBasis"><option value="amount">Monthly cost of goods sold (₹)</option><option selected value="margin">Gross margin (% of sales)</option></select></div><div class="field"><label for="monthlyCost">Monthly cost of goods sold (₹)</label><input id="monthlyCost" type="number" value="2400000" min="0" step="any"><div class="error-text" id="monthlyCoste"></div></div><div class="field"><label for="grossPct">Gross margin (% of sales)</label><input id="grossPct" type="number" value="20" max="100" step="any"><div class="error-text" id="grossPcte"></div></div><div class="field"><label for="unit">Unit name</label><input id="unit" list="units" value="Carton" maxlength="40"></div><div class="field"><label for="qty">Units sold per month</label><input type="number" id="qty" value="100000" min="0" step="1"  aria-describedby="qtyh qtye"><div class="hint" id="qtyh"></div><div class="error-text" id="qtye"></div></div><div class="field"><label for="price">Selling price per unit (₹)</label><input type="number" id="price" value="105" min="0" step="any"  aria-describedby="priceh pricee"><div class="hint" id="priceh"></div><div class="error-text" id="pricee"></div></div><div class="field"><label for="cost">Purchase cost per unit (₹)</label><input type="number" id="cost" value="100" min="0" step="any"  aria-describedby="costh coste"><div class="hint" id="costh"></div><div class="error-text" id="coste"></div></div><div class="field"><label for="fixed">Fixed expenses per month (₹)</label><input type="number" id="fixed" value="0" min="0" step="any"  aria-describedby="fixedh fixede"><div class="hint" id="fixedh">Include rent, salaries and owner compensation.</div><div class="error-text" id="fixede"></div></div><div class="field"><label for="basis">Variable expense basis</label><select id="basis"><option selected value="sales">% of sales</option><option value="unit">₹ per unit</option><option value="monthly">Monthly estimate (₹)</option></select></div><div class="field"><label for="variable">Variable expense (% of sales)</label><input type="number" id="variable" value="2" min="0" step="any"  aria-describedby="variableh variablee"><div class="hint" id="variableh">Exclude purchases, fixed expenses and financing costs.</div><div class="error-text" id="variablee"></div></div></div></details><details ><summary>Inventory and credit terms</summary><div class="input-grid"><div class="field"><label for="stockMode">Inventory basis</label><select id="stockMode"><option value="amount">Average stock value (₹)</option><option value="days">Days of stock</option></select></div><div class="field"><label for="stock">Average inventory at cost (₹)</label><input type="number" id="stock" value="10000000" min="0" step="any"  aria-describedby="stockh stocke"><div class="hint" id="stockh"></div><div class="error-text" id="stocke"></div></div><div class="field"><label for="dd">Customer payment days</label><input type="number" id="dd" value="45" min="0" step="any"  aria-describedby="ddh dde"><div class="hint" id="ddh">Average days for credit sales only.</div><div class="error-text" id="dde"></div></div><div class="field"><label for="cs">Sales made on credit (%)</label><input type="number" id="cs" value="100" min="0" step="any" max="100" aria-describedby="csh cse"><div class="hint" id="csh"></div><div class="error-text" id="cse"></div></div><div class="field"><label for="cd">Supplier payment days</label><input type="number" id="cd" value="30" min="0" step="any"  aria-describedby="cdh cde"><div class="hint" id="cdh">Average days for credit purchases only.</div><div class="error-text" id="cde"></div></div><div class="field"><label for="cp">Purchases made on credit (%)</label><input type="number" id="cp" value="100" min="0" step="any" max="100" aria-describedby="cph cpe"><div class="hint" id="cph"></div><div class="error-text" id="cpe"></div></div></div></details><details ><summary>Financing and return target</summary><div class="input-grid"><div class="field"><label for="fundMode">Working capital financing</label><select id="fundMode"><option value="share">Enter debt-funded share (%)</option><option value="cash">Enter owner cash available (₹)</option></select></div><div class="field"><label for="ownCash">Owner cash available for working capital (₹)</label><input id="ownCash" type="number" value="0" min="0" step="any"><div class="error-text" id="ownCashe"></div><p id="debtHint" aria-live="polite" style="margin-top:8px;color:var(--navy)"></p></div><div class="field"><label for="debt">Working capital funded by debt (%)</label><input type="number" id="debt" value="100" min="0" step="any" max="100" aria-describedby="debth debte"><div class="hint" id="debth"></div><div class="error-text" id="debte"></div></div><div class="field"><label for="rate">Annual borrowing rate (%)</label><input type="number" id="rate" value="7.5" min="0" step="any"  aria-describedby="rateh ratee"><div class="hint" id="rateh"></div><div class="error-text" id="ratee"></div></div><div class="field"><label for="target">Annual return target (%)</label><input type="number" id="target" value="" min="0" step="any"  aria-describedby="targeth targete"><div class="hint" id="targeth">Optional. Both annual returns are compared with this target.</div><div class="error-text" id="targete"></div></div></div></details><details ><summary>Startup cash and owner investment</summary><div class="input-grid"><div class="field"><label for="equipment">Equipment and fixtures (₹)</label><input type="number" id="equipment" value="0" min="0" step="any"  aria-describedby="equipmenth equipmente"><div class="hint" id="equipmenth"></div><div class="error-text" id="equipmente"></div></div><div class="field"><label for="deposit">Refundable deposits (₹)</label><input type="number" id="deposit" value="0" min="0" step="any"  aria-describedby="deposith deposite"><div class="hint" id="deposith"></div><div class="error-text" id="deposite"></div></div><div class="field"><label for="setup">One-time setup spending (₹)</label><input type="number" id="setup" value="0" min="0" step="any"  aria-describedby="setuph setupe"><div class="hint" id="setuph"></div><div class="error-text" id="setupe"></div></div><div class="field"><label for="buffer">Cash reserve (₹)</label><input type="number" id="buffer" value="0" min="0" step="any"  aria-describedby="bufferh buffere"><div class="hint" id="bufferh">All four startup items are assumed owner-funded.</div><div class="error-text" id="buffere"></div></div></div></details><div class="tools"><button type="reset" class="secondary">Reset example</button><a href="#decision">View results ↓</a></div></section><div class="results-stack decision-wrap" id="decision"><section class="decision"><h2>Investment snapshot</h2><div id="snapshot" aria-live="polite"></div></section></div></div><section class="panel"><h2>Test a downside case</h2><p class="note">Change all three assumptions together. Each percentage is a reduction from your current case.</p><div class="compact-fields"><div class="field"><label for="cut">Selling price reduction (%)</label><input type="number" id="cut" value="5" min="0" step="any" max="100" aria-describedby="cuth cute"><div class="hint" id="cuth"></div><div class="error-text" id="cute"></div></div><div class="field"><label for="volume">Sales volume reduction (%)</label><input type="number" id="volume" value="20" min="0" step="any" max="100" aria-describedby="volumeh volumee"><div class="hint" id="volumeh"></div><div class="error-text" id="volumee"></div></div><div class="field"><label for="late">Extra customer payment days</label><input type="number" id="late" value="15" min="0" step="any"  aria-describedby="lateh latee"><div class="hint" id="lateh"></div><div class="error-text" id="latee"></div></div></div><div id="stress"></div></section></form><section class="panel"><h2>Capital and profit breakdown</h2><div id="details"></div></section><section id="explain-section"><div class="faq-head"><h2>Methodology and FAQs</h2></div><div class="faq-list"><details><summary>How is capital committed calculated?</summary><p>Positive net working capital plus equipment, deposits, setup spending and the cash reserve. Working capital equals inventory plus receivables less payables. Startup spending counts once as initial cash committed. The model assumes all startup items are owner-funded.</p></details><details><summary>Why are there two return measures?</summary><p>Business return divides annual operating profit before interest by total capital committed. Owner return divides annual profit after interest by owner cash committed. If the denominator is zero, the return is unavailable. Estimated ROCE uses operating earnings before depreciation and interest. Estimated ROE uses earnings after interest but before depreciation and income tax. Accounting ROCE and ROE can differ. Owner cash is applied to operating funding first, with borrowing covering any shortfall. Startup items require separate owner funds.</p></details><details><summary>How do inventory and credit affect cash needs?</summary><p>Day-based inventory uses annual cost of goods sold × stock days ÷ 365. Receivables and payables use annual credit sales and purchases respectively, multiplied by the applicable payment days ÷ 365. Annual purchases are assumed equal to annual cost of goods sold.</p></details><details><summary>How is break-even calculated?</summary><p>The calculator solves for the selling price at which annual profit after interest reaches zero, holding volume and other inputs constant. At each price it updates sales-linked expenses, receivables, borrowing and interest.</p></details><details><summary>What does the funding estimate cover?</summary><p>The plan combines one-time cash needs with average operating working capital. Actual peak cash needs depend on payment dates, seasonal inventory, early losses and the timing of loan drawdowns. GST settlements, depreciation, income tax and principal repayments are excluded.</p></details></div></section></main><footer class="corpusly-footer">
+  <div class="footer-container">
+    <div class="corpusly-footer-grid">
+      <div class="corpusly-footer-col">
+        <div class="corpusly-footer-logo">Corpus<span class="accent">ly</span><span class="dot"></span></div>
+        <p>Corpusly provides free financial calculators that run in your browser and use recognised formulas to help you plan investments, retirement and insurance with confidence.</p>
+      </div>
+      <div class="corpusly-footer-col">
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="https://www.corpusly.in/sip.html">SIP Calculator</a></li>
+          <li><a href="https://www.corpusly.in/swp.html">SWP Calculator</a></li>
+          <li><a href="https://www.corpusly.in/cagr.html">CAGR Calculator</a></li>
+          <li><a href="https://www.corpusly.in/xirr.html">XIRR Calculator</a></li>
+          
+          <li><a href="https://www.corpusly.in/epf.html">EPF Calculator</a></li>
+          <li><a href="https://www.corpusly.in/ppf.html">PPF Calculator</a></li>
+          <li><a href="https://www.corpusly.in/retirementplanner.html">Retirement Planner</a></li>
+          <li><a href="https://www.corpusly.in/termcoverage.html">Term Coverage</a></li>
+          <li><a href="https://www.corpusly.in/premiumcomparer.html">Premium Comparer</a></li>
+          <li><a href="https://www.corpusly.in/loanemi.html">Advanced EMI Calculator</a></li>
+          <li><a href="https://www.corpusly.in/taxcalculator.html">Income Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div class="corpusly-footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://www.corpusly.in/about.html">About Us</a></li>
+          <li><a href="https://www.corpusly.in/privacy.html">Privacy Policy</a></li>
+          <li><a href="https://www.corpusly.in/terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="https://www.corpusly.in/disclaimer.html">Disclaimer</a></li>
+          <li><a href="https://www.corpusly.in/methodology.html">Methodology</a></li>
+          <li><a href="https://www.corpusly.in/contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="corpusly-footer-bottom"><p>&copy; 2026 Corpusly Financial Calculators</p></div>
+  </div>
+</footer><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rupee = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',maximumFractionDigits:2});
+const cash = value => rupee.format(value);
+const percent = value => value === null ? 'Unavailable' : value.toFixed(2)+'%';
+const short = value => Math.abs(value)>=1e7 ? cash(value/1e7)+' crore' : Math.abs(value)>=1e5 ? cash(value/1e5)+' lakh' : cash(value);
+function model(a){
+  const sales=a.price*a.qty, purchases=a.cost*a.qty;
+  const variable=a.basis==='unit' ? a.qty*a.variable : a.basis==='monthly'?a.variable*(a.activity??1) : (a.basis==='sales'?sales:purchases)*a.variable/100;
+  const gross=sales-purchases, operating=gross-variable-a.fixed;
+  const inventory=a.stockMode==='days'?purchases*12*a.stock/365:a.stock;
+  const receivables=sales*12*(a.cs/100)*a.dd/365;
+  const payables=purchases*12*(a.cp/100)*a.cd/365;
+  const net=inventory+receivables-payables, funding=Math.max(0,net);
+  const debt=a.fundMode==='cash'?Math.max(0,funding-a.ownCash):funding*a.debt/100, interest=debt*a.rate/100, profit=operating*12-interest;
+  const startup=a.equipment+a.deposit+a.setup+a.buffer;
+  const capital=funding+startup, owner=funding-debt+startup;
+  return {sales,purchases,variable,gross,operating,inventory,receivables,payables,net,funding,debt,interest,profit,startup,capital,owner,
+    business:capital>0?100*operating*12/capital:null,ownerReturn:owner>0?100*profit/owner:null,workReturn:net>0?100*profit/net:null};
+}
+// Profit is linear on each side of the point where net working capital becomes positive.
+function breakEven(a,m){
+  if(!a.qty)return {label:'Unavailable',note:'Enter positive sales volume to calculate a unit price.'};
+  const atZero=model({...a,price:0});
+  const receivableSlope=12*a.qty*a.cs/100*a.dd/365;
+  const threshold=receivableSlope>0?Math.max(0,((a.fundMode==='cash'?a.ownCash:0)-atZero.net)/receivableSlope):0;
+  const bounds=threshold>0?[0,threshold,Infinity]:[0,Infinity];
+  const solutions=[];
+  for(let i=0;i<bounds.length-1;i++){
+    const lo=bounds[i], hi=bounds[i+1];
+    const profit=model({...a,price:lo}).profit;
+    const debtActive=atZero.net+receivableSlope*lo>=(a.fundMode==='cash'?a.ownCash:0)-1e-8;
+    const slope=12*a.qty*(1-(a.basis==='sales'?a.variable/100:0))-(debtActive?receivableSlope*(a.fundMode==='cash'?1:a.debt/100)*a.rate/100:0);
+    if(Math.abs(slope)<1e-12){
+      if(Math.abs(profit)<1e-7)return {label:'No unique price',note:'A range of prices produces zero profit under these assumptions.'};
+      continue;
+    }
+    const price=lo-profit/slope;
+    if(price>=lo && price<=hi && !solutions.some(v=>Math.abs(v-price)<1e-8))solutions.push(price);
+  }
+  if(solutions.length!==1)return {label:solutions.length?'Multiple prices':'No break-even price',note:solutions.length?'Zero-profit prices: '+solutions.map(cash).join(' and '):'No nonnegative selling price produces zero profit at this volume.'};
+  const price=solutions[0],gap=a.price-price;
+  const increasing=model({...a,price:price+Math.max(.01,price*.0001)}).profit>0;
+  if(!increasing)return {label:cash(price),note:'Above this threshold, rising costs outweigh the additional revenue.'};
+  return {label:cash(price),note:(gap>=0?'Price cushion: ':'Price increase needed: ')+cash(Math.abs(gap))+' per unit'+(a.price?' ('+percent(Math.abs(gap)*100/a.price)+' of selling price).':'.')};
+}
+function table(headers,rows){
+  return '<div class="table-scroll" tabindex="0" role="region" aria-label="'+headers[0]+'"><table class="summary-table"><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function readFields(scenario){
+  const values={basis:$('basis').value,stockMode:$('stockMode').value,direct:$('salesMode').value==='direct',fundMode:$('fundMode').value};
+  let valid=true;
+  for(const input of document.querySelectorAll('input[type=number]')){
+    if(input.disabled)continue;
+    if(['cut','volume','late'].includes(input.id)!==scenario)continue;
+    let error='';
+    const value=input.valueAsNumber;
+    if(input.validity.badInput)error='Enter a valid number.';
+    else if(input.id==='target' && input.value===''){values.target=null;}
+    else if(!Number.isFinite(value))error='Enter a number.';
+    else if((value<0 && input.id!=='grossPct') || (input.max && value>Number(input.max)))error=input.max?'Enter a value from 0 to '+input.max+'.':'Enter zero or more.';
+    else if(input.id==='qty' && !Number.isSafeInteger(value))error='Enter a whole number of units.';
+    else if(value>1e15)error='Value exceeds the supported range.';
+    else values[input.id]=value;
+    input.setAttribute('aria-invalid',String(Boolean(error)));
+    $(input.id+'e').textContent=error;
+    if(error)valid=false;
+  }
+  if(valid && !scenario && values.direct){
+    values.price=values.monthly;
+    values.qty=1;
+    values.cost=$('costBasis').value==='margin'?values.monthly*(1-values.grossPct/100):values.monthlyCost;
+  }
+  return valid?values:null;
+}
+function remainingUnits(q, drop) {
+  const [mantissa, exp='0'] = String(drop).toLowerCase().split('e');
+  const [whole, decimal=''] = mantissa.split('.');
+  const places = decimal.length - Number(exp);
+  const scale = 10n ** BigInt(Math.max(places,0));
+  const reduction = BigInt(whole+decimal) * 10n ** BigInt(Math.max(-places,0));
+  return Number(BigInt(q)*(100n*scale-reduction)/(100n*scale));
+}
+function salesThreshold(a) {
+  if (!(a.price>0)) return 'Enter positive base sales';
+  const at = factor => model({...a,qty:factor,activity:factor});
+  const zero=at(0), one=at(1), delta=one.net-zero.net;
+  const kink=delta ? ((a.fundMode==='cash'?a.ownCash:0)-zero.net)/delta : 0;
+  const knots=kink>0?[0,kink,Infinity]:[0,Infinity], roots=[];
+  for(let i=0;i<knots.length-1;i++){
+    const lo=knots[i], hi=knots[i+1], start=at(lo).profit;
+    const step=Number.isFinite(hi)?hi-lo:Math.max(1,lo);
+    const slope=(at(lo+step).profit-start)/step;
+    if(Math.abs(slope)<1e-9){
+      if(Math.abs(start)<1e-7)return 'Range of break-even sales';
+      continue;
+    }
+    const root=lo-start/slope;
+    if(root>=lo && root<=hi && !roots.some(x=>Math.abs(x-root)<1e-10)) roots.push(root);
+  }
+  return roots.length?roots.map(root=>cash(a.price*root)).join(' or '):'No break-even sales';
+}
+function volumeCase(a,drop){
+  const share=1-drop/100;
+  const qty=a.direct?a.qty*share:remainingUnits(a.qty,drop);
+  return {...a,qty,activity:a.qty?qty/a.qty:share};
+}
+function render(){
+  const a=readFields(false), stress=readFields(true);
+  if(!a){
+    $("debtHint").textContent="Complete the highlighted inputs to calculate borrowing.";
+    $('snapshot').textContent='Complete the highlighted business assumptions to see results.';
+    $('stress').textContent='Complete the business assumptions to compare scenarios.';
+    $('details').textContent='Awaiting valid inputs.';
+    return;
+  }
+  const m=model(a), be=breakEven(a,m);
+  $('debtHint').innerHTML=a.fundMode==='cash'
+    ? '<strong>Debt required: '+cash(m.debt)+'</strong><br>Working capital needed: '+cash(m.funding)+' · Owner cash used: '+cash(Math.min(m.funding,a.ownCash))
+    : '';
+  const metric=(label,value)=>'<div class="metric"><small>'+label+'</small><strong>'+value+'</strong></div>';
+  function compare(value){
+    if(value===null)return 'Unavailable · zero capital base';
+    if(a.target===null)return percent(value);
+    const gap=value-a.target;
+    return percent(value)+' <small>'+ (Math.abs(gap)<1e-8?'Meets target':Math.abs(gap).toFixed(2)+' pp '+(gap>0?'above':'below')+' target')+'</small>';
+  }
+  const threshold=a.direct?'Sales after discounting at unchanged volume':'Break-even price per unit';
+  const cushion=a.direct?be.note.replace('Price cushion','Sales cushion').replace('Price increase needed','Sales increase needed').replace(' per unit',' per month').replace('of selling price','of monthly sales'):be.note;
+  $('snapshot').innerHTML='<div class="metrics">'+metric('Annual profit after interest',short(m.profit))+metric('Total capital committed',short(m.capital))+metric('Estimated ROCE · before interest',compare(m.business))+metric('Estimated ROE · after interest, pre-tax',compare(m.ownerReturn))+(a.direct?metric('Break-even monthly sales at current gross margin',salesThreshold(a)):'')+metric(threshold,be.label)+'</div><p>'+cushion+'</p><p class="signal">Owner funds '+short(m.owner)+' · Borrowing '+short(m.debt)+'</p><p>Both estimates are before depreciation and tax.</p>'+(a.direct?'<p>The volume threshold keeps gross margin constant and scales variable costs with volume. The discount threshold holds volume and purchase costs constant. Both recalculate financing.</p>':'');
+  if(a.fundMode==='cash' && a.ownCash>m.funding)$('snapshot').innerHTML+='<p>Unused owner cash: '+short(a.ownCash-m.funding)+'. Returns use only cash committed.</p>';
+  const rows=[['Average inventory at cost',m.inventory],['Customer receivables',m.receivables],['Less supplier payables',-m.payables],['Net working capital',m.net],['Operating funding required',m.funding],['Upfront equipment, deposits, setup and reserve',m.startup],['Total capital committed',m.capital],['Debt funding',m.debt],['Owner funding',m.owner]];
+  const pnl=[['Revenue',m.sales],['Purchase cost of units sold',m.purchases],['Gross profit',m.gross],['Variable expenses',m.variable],['Fixed expenses',a.fixed],['Operating profit before depreciation',m.operating],['Interest expense',m.interest/12],['Profit after interest, before depreciation and tax',m.profit/12]];
+  $('details').innerHTML='<h3>Funding plan</h3><dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+cash(v)+'</dd></div>').join('')+'</dl><p class="note">'+(m.net<=0?'Supplier credit covers average stock and receivables. ':'')+'Total capital combines upfront cash with positive average working capital. Actual peak funding depends on payment timing.</p><h3>Profit breakdown</h3>'+table(['Profit breakdown','Monthly','Annual'],pnl.map(([k,v])=>[k,cash(v),cash(v*12)]))+'<p class="note">Gross margin '+percent(m.sales?100*m.gross/m.sales:null)+' · Operating margin '+percent(m.sales?100*m.operating/m.sales:null)+'</p><h3>Returns and recovery</h3><dl>'+[['Business return before interest',percent(m.business)],['Owner return after interest',percent(m.ownerReturn)],['Workbook return after interest on net working capital',percent(m.workReturn)],['Simple working capital recovery from annual profit',m.net<=0?'Unavailable':m.profit<=0?'Not achieved':(m.net/m.profit).toFixed(2)+' years']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><p class="note">Recovery divides positive working capital by annual profit. It assumes constant earnings and excludes startup outlays and loan repayments.</p>';
+  const cases=[['Current assumptions',a],['Selling price falls 5%',{...a,price:a.price*.95}],['Sales volume falls 20%',volumeCase(a,20)],['Purchase cost rises 5%',{...a,cost:a.cost*1.05}],['Customers pay 15 days later',{...a,dd:a.dd+15}]];
+  if(stress)cases.push(['Your combined downside',{...volumeCase(a,stress.volume),price:a.price*(1-stress.cut/100),dd:a.dd+stress.late}]);
+  const diff=v=>(v>0?'+':'')+short(v);
+  $('stress').innerHTML=(stress?'':'<p class="note">Correct the downside inputs to see your combined case.</p>')+table(['Scenario','Annual profit','Profit change','Funding required¹','Funding change','Est. ROCE','Pre-tax ROE'],cases.map(([label,s])=>{
+    const t=model(s);
+    return [label,short(t.profit),diff(t.profit-m.profit),short(t.funding),diff(t.funding-m.funding),percent(t.business),percent(t.ownerReturn)];
+  }))+'<p class="note">¹ Operating funding only. A positive funding change means additional cash is required. Unit-based volumes round down. Monthly variable expense estimates scale with volume. Fixed expenses stay constant and stock follows the inventory basis selected above.</p>';
+}
+const originalExpense=$('variable').value, expenseMemory={sales:originalExpense,unit:0,monthly:0};
+let previousBasis='sales',previousStock='amount';
+function labels(){
+  const direct=$('salesMode').value==='direct';
+  function show(id,on){const el=$(id);el.parentElement.hidden=!on;el.disabled=!on;}
+  for(const id of ['unit','price','qty','cost'])show(id,!direct);
+  for(const id of ['monthly','costBasis'])show(id,direct);
+  show('grossPct',direct && $('costBasis').value==='margin');
+  show('monthlyCost',direct && $('costBasis').value==='amount');
+  $('basis').querySelector('option[value="unit"]').disabled=direct;
+  if(direct && $('basis').value==='unit'){
+    expenseMemory.unit=$('variable').value;previousBasis='monthly';$('basis').value='monthly';$('variable').value=expenseMemory.monthly;
+  }
+  show('debt',$('fundMode').value==='share');
+  show('ownCash',$('fundMode').value==='cash');
+  $('variableh').textContent=$('basis').value==='monthly'?'Enter the total variable expense at planned sales volume. It scales with volume in scenarios.':'Exclude purchases, fixed expenses and interest.';
+
+  document.querySelector('label[for=variable]').textContent={cost:'Variable expense (% of purchase cost)',sales:'Variable expense (% of sales)',unit:'Variable expense per unit (₹)',monthly:'Monthly variable expenses (₹)'}[$('basis').value];
+  document.querySelector('label[for=stock]').textContent=$('stockMode').value==='days'?'Days of stock held':'Average inventory at cost (₹)';
+  document.querySelector('label[for=qty]').textContent='Monthly sales quantity ('+($('unit').value.trim()||'units')+')';
+}
+$('basis').addEventListener('change',()=>{
+  expenseMemory[previousBasis]=$('variable').value;
+  previousBasis=$('basis').value;
+  $('variable').value=expenseMemory[previousBasis];
+  labels();render();
+});
+$('stockMode').addEventListener('change',()=>{
+  const direct=$('salesMode').value==='direct';
+  const monthlyCost=direct?($('costBasis').value==='margin'?$('monthly').valueAsNumber*(1-$('grossPct').valueAsNumber/100):$('monthlyCost').valueAsNumber):$('cost').valueAsNumber*$('qty').valueAsNumber;
+  const daily=monthlyCost*12/365;
+  const amount=$('stock').valueAsNumber;
+  if(Number.isFinite(daily)&&Number.isFinite(amount)){
+    $('stock').value=$('stockMode').value==='days'?(daily>0?Number((amount/daily).toPrecision(13)):''):Number((amount*daily).toPrecision(13));
+  }
+  labels();render();
+});
+$('form').addEventListener('input',()=>{$('example').textContent='Your assumptions';labels();render();});
+$('form').addEventListener('submit',event=>event.preventDefault());
+$('form').addEventListener('reset',()=>setTimeout(()=>{
+  previousBasis='sales';Object.assign(expenseMemory,{sales:originalExpense,unit:0,monthly:0});
+  $('example').textContent='Worked example';labels();render();
+},0));
+const menu=$('site-menu'),toggle=$('menu-button'),overlay=$('menu-overlay');
+function setMenu(open){menu.inert=!open;menu.classList.toggle('open',open);overlay.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-open',open);if(open)$('menu-close').focus();else toggle.focus();}
+toggle.addEventListener('click',()=>setMenu(true));$('menu-close').addEventListener('click',()=>setMenu(false));overlay.addEventListener('click',()=>setMenu(false));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+menu.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);if(e.key==='Tab'){const f=[...menu.querySelectorAll('a,button')],first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+labels();render();</script></body></html>
